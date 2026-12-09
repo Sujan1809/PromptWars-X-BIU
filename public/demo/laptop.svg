@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <rect width="400" height="260" fill="#0f172a"/>
+  <rect x="62" y="42" width="276" height="176" rx="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="200" cy="130" r="18" fill="#64748b" opacity="0.5"/>
+  <!-- Purple Hackathon Hex Sticker -->
+  <polygon points="96,158 112,148 128,158 128,176 112,186 96,176" fill="#7c3aed" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="112" y="170" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="8" font-weight="bold">HACK26</text>
+  <!-- BIU AI Lab Sticker -->
+  <rect x="242" y="155" width="70" height="28" rx="6" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+  <text x="277" y="173" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="10" font-weight="bold">BIU AI LAB</text>
+  <!-- Faint scratch near port -->
+  <path d="M68 100 L82 106" stroke="#475569" stroke-width="2" stroke-dasharray="3,2"/>
+  <rect x="52" y="216" width="296" height="10" rx="5" fill="#94a3b8"/>
+</svg>

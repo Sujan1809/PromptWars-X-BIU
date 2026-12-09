@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ItemReport {
+  id                         String   @id @default(cuid())
+  type                       String   // "LOST" | "FOUND"
+  status                     String   @default("OPEN") // "OPEN" | "MATCHED" | "VERIFIED" | "READY_FOR_PICKUP" | "RETURNED"
+  title                      String
+  description                String
+  zone                       String
+  occurredAt                 DateTime
+  reporterName               String
+  reporterContact            String
+  imageData                  String?  // Data URL or /demo/... path
+  category                   String
+  brand                      String
+  colorsJson                 String   // JSON array of strings
+  distinguishingFeaturesJson String   // JSON array of strings
+  privateVerificationDetails String   // Never returned in public API responses
+  hasSensitiveInfo           Boolean  @default(false)
+  aiSummary                  String
+  aiSource                   String   @default("gemini") // "gemini" | "fallback"
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+
+  lostMatches  MatchCandidate[] @relation("LostReportMatches")
+  foundMatches MatchCandidate[] @relation("FoundReportMatches")
+}
+
+model MatchCandidate {
+  id                  String   @id @default(cuid())
+  lostItemId          String
+  foundItemId         String
+  matchScore          Int
+  semanticScore       Int
+  spatioTemporalScore Int
+  matchReason         String
+  status              String   @default("CANDIDATE") // "CANDIDATE" | "VERIFYING" | "VERIFIED" | "ESCALATED_TO_DESK" | "REJECTED"
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  lostItem            ItemReport           @relation("LostReportMatches", fields: [lostItemId], references: [id], onDelete: Cascade)
+  foundItem           ItemReport           @relation("FoundReportMatches", fields: [foundItemId], references: [id], onDelete: Cascade)
+  verificationSession VerificationSession?
+  claimPass           ClaimPass?
+
+  @@unique([lostItemId, foundItemId])
+}
+
+model VerificationSession {
+  id                     String   @id @default(cuid())
+  matchId                String   @unique
+  questionsJson          String   // JSON array of generated verification questions
+  messagesJson           String   // JSON array of { role: "assistant" | "user", content: string, timestamp: string }
+  verificationConfidence Int      @default(0)
+  decision               String   @default("IN_PROGRESS") // "IN_PROGRESS" | "VERIFIED" | "ESCALATED_TO_DESK" | "REJECTED"
+  decisionReason         String   @default("")
+  turnCount              Int      @default(0)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  match MatchCandidate @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}
+
+model ClaimPass {
+  id                  String   @id @default(cuid())
+  matchId             String   @unique
+  claimToken          String   @unique
+  qrPayload           String
+  pickupDesk          String
+  deskHours           String
+  handoffInstructions String
+  currentStage        String   @default("Ready for Pickup") // "Reported" | "Matched" | "Verified" | "Ready for Pickup" | "Returned"
+  timelineJson        String   // JSON array of { stage: string, timestamp: string, note: string }
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  match MatchCandidate @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}
+
+model AgentLog {
+  id              String   @id @default(cuid())
+  agentName       String   // "IntakeAgent" | "MatcherAgent" | "VerifierAgent" | "CoordinatorAgent"
+  action          String
+  status          String   // "SUCCESS" | "FALLBACK" | "WARNING"
+  summary         String
+  metadataJson    String   @default("{}")
+  relatedReportId String?
+  relatedMatchId  String?
+  createdAt       DateTime @default(now())
+}

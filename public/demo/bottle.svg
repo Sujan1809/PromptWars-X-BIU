@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <rect width="400" height="260" fill="#111827"/>
+  <!-- Handle & Cap -->
+  <path d="M174 36 C174 22, 226 22, 226 36" fill="none" stroke="#334155" stroke-width="7"/>
+  <rect x="172" y="34" width="56" height="26" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <!-- Yellow Mountain Sticker on Cap -->
+  <polygon points="188,53 200,39 212,53" fill="#facc15"/>
+  <!-- Bottle Neck -->
+  <rect x="180" y="60" width="40" height="12" fill="#94a3b8"/>
+  <!-- Bottle Body -->
+  <path d="M152 72 L248 72 L248 216 C248 225, 240 232, 232 232 L168 232 C160 232, 152 225, 152 216 Z" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+  <!-- Dent on lower right base -->
+  <path d="M248 185 C235 190, 235 206, 248 211" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+  <text x="200" y="148" text-anchor="middle" fill="#93c5fd" font-family="Arial, sans-serif" font-size="12" font-weight="bold">32oz</text>
+  <text x="200" y="224" text-anchor="middle" fill="#bfdbfe" font-family="monospace" font-size="10">A.K.</text>
+</svg>
